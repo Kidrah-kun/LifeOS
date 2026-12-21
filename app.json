@@ -1,29 +1,144 @@
 {
   "expo": {
-    "name": "frontend_new",
-    "slug": "frontend_new",
-    "version": "1.0.0",
+    "name": "LifeOS",
+    "slug": "lifeos",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0a0a0a"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lifeos.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "LifeOS needs microphone access to let you record your custom sacred chants and mantras."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0a0a0a"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.lifeos.app",
+      "intentFilters": [
+        {
+          "action": "androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE",
+          "category": [
+            "android.intent.category.DEFAULT"
+          ]
+        },
+        {
+          "action": "android.intent.action.VIEW_PERMISSION_USAGE",
+          "category": [
+            "android.intent.category.HEALTH_CONNECT_PERMISSION_RATIONALE"
+          ]
+        }
+      ],
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_DISTANCE",
+        "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
+        "android.permission.health.READ_TOTAL_CALORIES_BURNED",
+        "android.permission.health.READ_EXERCISE",
+        "android.permission.health.READ_FLOORS_CLIMBED",
+        "android.permission.health.READ_SPEED",
+        "android.permission.health.READ_HEART_RATE",
+        "android.permission.health.READ_RESTING_HEART_RATE",
+        "android.permission.health.READ_OXYGEN_SATURATION",
+        "android.permission.health.READ_BLOOD_PRESSURE",
+        "android.permission.health.READ_BLOOD_GLUCOSE",
+        "android.permission.health.READ_BODY_TEMPERATURE",
+        "android.permission.health.READ_RESPIRATORY_RATE",
+        "android.permission.health.READ_VO2_MAX",
+        "android.permission.health.READ_SLEEP",
+        "android.permission.health.READ_WEIGHT",
+        "android.permission.health.READ_HEIGHT",
+        "android.permission.health.READ_BODY_FAT",
+        "android.permission.health.READ_LEAN_BODY_MASS",
+        "android.permission.health.READ_BONE_MASS",
+        "android.permission.health.READ_BASAL_METABOLIC_RATE",
+        "android.permission.health.READ_HYDRATION",
+        "android.permission.health.READ_NUTRITION",
+        "android.permission.health.READ_MENSTRUATION",
+        "android.permission.health.READ_CERVICAL_MUCUS",
+        "android.permission.health.READ_BASAL_BODY_TEMPERATURE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-health-connect",
+        {
+          "permissions": [
+            "READ_STEPS",
+            "READ_DISTANCE",
+            "READ_ACTIVE_CALORIES_BURNED",
+            "READ_TOTAL_CALORIES_BURNED",
+            "READ_EXERCISE",
+            "READ_FLOORS_CLIMBED",
+            "READ_SPEED",
+            "READ_HEART_RATE",
+            "READ_RESTING_HEART_RATE",
+            "READ_OXYGEN_SATURATION",
+            "READ_BLOOD_PRESSURE",
+            "READ_BLOOD_GLUCOSE",
+            "READ_BODY_TEMPERATURE",
+            "READ_RESPIRATORY_RATE",
+            "READ_VO2_MAX",
+            "READ_SLEEP",
+            "READ_WEIGHT",
+            "READ_HEIGHT",
+            "READ_BODY_FAT",
+            "READ_LEAN_BODY_MASS",
+            "READ_BONE_MASS",
+            "READ_BASAL_METABOLIC_RATE",
+            "READ_HYDRATION",
+            "READ_NUTRITION",
+            "READ_MENSTRUATION",
+            "READ_CERVICAL_MUCUS",
+            "READ_BASAL_BODY_TEMPERATURE"
+          ],
+          "privacyPolicyUrl": "https://lifeos.app/privacy"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#0a0a0a",
+          "sounds": ["./assets/notification.mp3", "./assets/in_app_alert.mp3"]
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 35,
+            "minSdkVersion": 26,
+            "packagingOptions": {
+              "pickFirst": ["**/libc++_shared.so"]
+            }
+          }
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "./plugins/withGradleJvmArgs"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "6d692034-0ee1-4faa-b3cd-c860babdf19f"
+      }
     }
   }
 }
